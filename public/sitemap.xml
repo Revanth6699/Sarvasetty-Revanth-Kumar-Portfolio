@@ -3,11 +3,13 @@
   <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
   <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/projects.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
   <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/skills.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
-  <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/about.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/contact.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/privacy.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/terms.html</loc><changefreq>monthly</changefreq><priority>0.5</priority></url>
   <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/leadership.html</loc></url>
   <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/education.html</loc></url>
   <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/resume.html</loc></url>
+  <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/leadership.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/education.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://sarvasetty-revanth-kumar-portfolio.vercel.app/resume.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
 </urlset>
