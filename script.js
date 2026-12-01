@@ -1,77 +1,8 @@
-// Portfolio interactions are local and progressively enhanced; content stays visible if JS fails.
-const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-const nav = document.querySelector("#main-nav");
-const menuToggle = document.querySelector(".menu-toggle");
-const progressBar = document.querySelector(".scroll-progress span");
-const navLinks = [...document.querySelectorAll(".nav-links a")];
-const revealNodes = [...document.querySelectorAll(
-  ".hero-copy, .hero-visual, .project-card, .skill-group, .build-copy, .process-step, .leadership-photo, .timeline-item, .committee-card, .education-card, .interest-row, .resume-card, .contact-item"
-)];
-
-function setupReveals() {
-  if (!("IntersectionObserver" in window) || motionQuery.matches) return;
-  document.documentElement.classList.add("js-motion");
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("is-visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
-
-  revealNodes.forEach((node, index) => {
-    node.classList.add("reveal");
-    node.style.transitionDelay = `${Math.min(index % 4, 3) * 55}ms`;
-    observer.observe(node);
-  });
-}
-
-function updateScrollUI() {
-  const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-  const progress = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
-  if (progressBar) progressBar.style.width = `${progress}%`;
-
-  const sectionIds = ["home", "work", "skills", "leadership", "education", "resumes"];
-  let activeId = "home";
-  for (const id of sectionIds) {
-    const section = document.getElementById(id);
-    if (section && section.getBoundingClientRect().top <= 145) activeId = id;
-  }
-  navLinks.forEach((link) => {
-    link.classList.toggle("active", link.getAttribute("href") === `#${activeId}`);
-  });
-}
-
-menuToggle?.addEventListener("click", () => {
-  const open = menuToggle.getAttribute("aria-expanded") === "true";
-  menuToggle.setAttribute("aria-expanded", String(!open));
-  menuToggle.setAttribute("aria-label", open ? "Open navigation" : "Close navigation");
-  nav?.classList.toggle("mobile-open", !open);
-});
-navLinks.forEach((link) => {
-  link.addEventListener("click", () => {
-    nav?.classList.remove("mobile-open");
-    menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", "Open navigation");
-  });
-});
-
-const heroVisual = document.querySelector(".hero-visual");
-const heroPortrait = document.querySelector(".hero-portrait");
-if (heroVisual && heroPortrait && !motionQuery.matches) {
-  heroVisual.addEventListener("pointermove", (event) => {
-    const rect = heroVisual.getBoundingClientRect();
-    const x = (event.clientX - rect.left) / rect.width - 0.5;
-    const y = (event.clientY - rect.top) / rect.height - 0.5;
-    heroPortrait.style.transform = `scale(1.025) translate(${x * -9}px, ${y * -9}px)`;
-  });
-  heroVisual.addEventListener("pointerleave", () => {
-    heroPortrait.style.transform = "";
-  });
-}
-
-window.addEventListener("scroll", updateScrollUI, { passive: true });
-window.addEventListener("resize", updateScrollUI);
-setupReveals();
-updateScrollUI();
+// Progressive enhancement: navigation, accessible reveal motion and subtle hero depth.
+const motionQuery=window.matchMedia('(prefers-reduced-motion: reduce)');
+const nav=document.querySelector('#main-nav');
+const menuToggle=document.querySelector('.menu-toggle');
+menuToggle?.addEventListener('click',()=>{const open=menuToggle.getAttribute('aria-expanded')==='true';menuToggle.setAttribute('aria-expanded',String(!open));menuToggle.setAttribute('aria-label',open?'Open navigation':'Close navigation');nav?.classList.toggle('mobile-open',!open);});
+nav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{nav.classList.remove('mobile-open');menuToggle?.setAttribute('aria-expanded','false');menuToggle?.setAttribute('aria-label','Open navigation');}));
+if('IntersectionObserver'in window&&!motionQuery.matches){document.documentElement.classList.add('js-motion');const nodes=document.querySelectorAll('.hero-copy,.hero-visual,.project-card,.skill-group,.build-copy,.process-step,.leadership-photo,.timeline-item,.committee-card,.education-card,.interest-row,.resume-card,.contact-item,.page-intro,.flow-visual,.legal-copy');const io=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('is-visible');io.unobserve(e.target);}}),{threshold:.12,rootMargin:'0px 0px -24px 0px'});nodes.forEach((node,i)=>{node.classList.add('reveal');node.style.transitionDelay=Math.min(i%4,3)*65+'ms';io.observe(node);});}
+const visual=document.querySelector('.hero-visual'),portrait=document.querySelector('.hero-portrait');if(visual&&portrait&&!motionQuery.matches){visual.addEventListener('pointermove',e=>{const r=visual.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;portrait.style.transform='scale(1.025) translate('+(-x*8)+'px,'+(-y*8)+'px)';});visual.addEventListener('pointerleave',()=>portrait.style.transform='');}
