@@ -234,7 +234,7 @@ section[id] { scroll-margin-top: 78px; }
 .contact-section::before { content: ""; position: absolute; width: 65%; height: 1px; right: -5%; top: 25%; background: var(--cyan); opacity: .75; transform: rotate(-7deg); }
 .contact-section>.shell { position: relative; }
 .contact-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; }
-.contact-head h2 { font-size: clamp(46px, 6.2vw, 84px); }
+.contact-head h1, .contact-head h2 { font-size: clamp(46px, 6.2vw, 84px); margin: 0; font: 600 clamp(46px, 6.2vw, 84px)/.98 var(--display); text-transform: uppercase; letter-spacing: -.025em; }
 .contact-cta { display: inline-flex; align-items: center; gap: 16px; padding: 15px 17px; background: var(--cyan); color: var(--ink); font-size: 12px; font-weight: 700; white-space: nowrap; transition: background .2s ease, transform .2s var(--ease); }
 .contact-cta:hover { background: white; transform: translateY(-3px); }
 .role-strip { display: flex; flex-wrap: wrap; gap: 8px; margin: 34px 0 40px; }
@@ -343,7 +343,7 @@ section[id] { scroll-margin-top: 78px; }
   .focus-inner p { font-size: 14px; }
   .focus-inner i { padding-inline: 3px; }
   .work-section, .skills-section, .build-section, .leadership-section, .education-section, .resume-section, .contact-section { padding-block: 64px; }
-  .section-top h2, .build-copy h2, .contact-head h2 { font-size: clamp(42px, 12vw, 58px); }
+  .section-top h2, .build-copy h2, .contact-head h1, .contact-head h2 { font-size: clamp(42px, 12vw, 58px); }
   .project-grid { grid-template-columns: 1fr; gap: 15px; }
   .project-image { height: 230px; }
   .project-content h3 { font-size: 24px; }
