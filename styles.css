@@ -455,3 +455,15 @@ section[id] { scroll-margin-top: 78px; }
     transition: none !important;
   }
 }
+
+
+/* Shared page frame and viewport alignment */
+:root { --shell: min(1280px, calc(100% - 40px)); }
+body { min-height: 100svh; display: flex; flex-direction: column; }
+.site-header { flex: 0 0 auto; }
+.page-main { flex: 1 0 auto; }
+.site-footer { margin-top: auto; padding-inline: max(20px, calc((100% - 1280px) / 2)); }
+.page-main .contact-section { min-height: 100%; display: flex; align-items: center; padding-block: clamp(32px, 4vh, 56px); }
+.page-main .contact-section > .shell { width: 100%; }
+@media (max-width: 800px) { :root { --shell: calc(100% - 32px); } }
+@media (max-width: 560px) { :root { --shell: calc(100% - 28px); } }
