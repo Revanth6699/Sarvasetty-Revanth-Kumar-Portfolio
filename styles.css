@@ -618,3 +618,30 @@ body:has(.contact-section) .site-footer { margin-top: auto; }
   .page-main .project-grid { grid-template-columns: 1fr; }
   .page-main .project-image { height: 185px; }
 }
+
+
+/* Contact page: use the same light visual system as the rest of the portfolio. */
+.page-main .contact-section.section-dark {
+  background: #f1f4f5 !important;
+  color: #26343d !important;
+}
+.page-main .contact-section .eyebrow,
+.page-main .contact-section .role-strip { color: #64727a; }
+.page-main .contact-section .contact-head h1,
+.page-main .contact-section .contact-head h2 { color: #26343d; }
+.page-main .contact-section .contact-head h1 em,
+.page-main .contact-section .contact-head h2 em { color: #347780; }
+.page-main .contact-section .role-strip,
+.page-main .contact-section .contact-grid { border-color: #dce4e7; }
+.page-main .contact-section .contact-item {
+  background: #fff;
+  color: #34434c;
+  border-color: #dce4e7;
+}
+.page-main .contact-section .contact-item:hover { background: #f8fbfb; }
+.page-main .contact-section .contact-item small { color: #73818a; }
+.page-main .contact-section .contact-item strong { color: #34434c; }
+.page-main .contact-section .contact-icon { color: #347780; border-color: #c5d9dc; }
+.page-main .contact-section .contact-arrow { color: #789096; }
+.nav-contact.active { color: #347780; }
+.nav-contact.active::after { transform: scaleX(1); }
