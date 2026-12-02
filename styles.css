@@ -467,3 +467,6 @@ body { min-height: 100svh; display: flex; flex-direction: column; }
 .page-main .contact-section > .shell { width: 100%; }
 @media (max-width: 800px) { :root { --shell: calc(100% - 32px); } }
 @media (max-width: 560px) { :root { --shell: calc(100% - 28px); } }
+
+.page-main:has(.contact-section) { display: flex; flex-direction: column; }
+.page-main .contact-section { flex: 1 0 auto; }
