@@ -645,3 +645,25 @@ body:has(.contact-section) .site-footer { margin-top: auto; }
 .page-main .contact-section .contact-arrow { color: #789096; }
 .nav-contact.active { color: #347780; }
 .nav-contact.active::after { transform: scaleX(1); }
+
+
+/* Restore the original portfolio heading hierarchy, weight and accent colors. */
+h1, h2, h3 { font-weight: revert !important; }
+.page-intro h1 {
+  font: 600 clamp(48px, 7vw, 88px)/.98 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.035em;
+  margin: 18px 0 16px;
+  color: var(--ink);
+}
+.page-intro h1 em { font-style: normal; color: var(--cyan-dark); }
+.contact-head h1, .contact-head h2 {
+  font: 600 clamp(46px, 6.2vw, 84px)/.98 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -.025em;
+  color: var(--ink);
+}
+.contact-head h1 em, .contact-head h2 em {
+  color: var(--cyan-dark);
+  font-style: normal;
+}
