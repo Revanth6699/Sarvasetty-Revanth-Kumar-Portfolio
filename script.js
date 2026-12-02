@@ -37,7 +37,8 @@ if ('IntersectionObserver' in window && !motionQuery.matches) {
   const revealTargets = document.querySelectorAll(
     '.eco-hero-copy,.eco-hero-art,.signal-grid>div,.section-heading,.eco-project,' +
     '.all-projects-row,.systems-copy,.systems-diagram,.capability-grid article,' +
-    '.about-main,.about-side,.final-contact-inner'
+    '.about-main,.about-side,.final-contact-inner,.project-card,.skill-group,.leadership-photo,.timeline-item,' +
+    '.committee-card,.education-card,.interest-row,.resume-card,.contact-item,.legal-copy'
   );
   const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
