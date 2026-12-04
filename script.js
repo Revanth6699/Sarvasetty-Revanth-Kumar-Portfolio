@@ -4,6 +4,24 @@ const nav = document.querySelector('#main-nav');
 const menuToggle = document.querySelector('.menu-toggle');
 const header = document.querySelector('.site-header');
 
+// Resolve the active navigation item from the current document on every page.
+const currentPath = (window.location.pathname.endsWith('/') ? window.location.pathname.slice(0, -1) : window.location.pathname) || '/';
+nav?.querySelectorAll('a').forEach((link) => {
+  const rawPath = new URL(link.href, window.location.origin).pathname;
+  const linkPath = (rawPath.endsWith('/') ? rawPath.slice(0, -1) : rawPath) || '/';
+  const isCurrent = linkPath === currentPath || (currentPath === '/' && linkPath === '/index.html');
+  link.classList.toggle('active', isCurrent);
+  if (isCurrent) link.setAttribute('aria-current', 'page');
+  else link.removeAttribute('aria-current');
+});
+const contactLink = document.querySelector('.nav-contact');
+if (contactLink) {
+  const isContact = currentPath === '/contact.html';
+  contactLink.classList.toggle('active', isContact);
+  if (isContact) contactLink.setAttribute('aria-current', 'page');
+  else contactLink.removeAttribute('aria-current');
+}
+
 function setMenuOpen(open) {
   if (!nav || !menuToggle) return;
   const isOpen = Boolean(open);
