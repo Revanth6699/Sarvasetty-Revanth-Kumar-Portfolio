@@ -948,3 +948,60 @@ h1, h2, h3 { font-weight: revert !important; }
 .page-main .committee-mark svg{width:19px;height:19px}
 .page-main .committee-copy .eyebrow{margin-bottom:7px}
 @media(max-width:700px){.page-main .committee-card{padding:14px 18px 18px;gap:10px}}
+
+
+/* Contact page: solid dark cards for readable small labels, without decorative shadows. */
+.contact-section>.shell{
+  background:#172b3a!important;
+  border:1px solid #294657!important;
+  box-shadow:none!important;
+}
+.contact-section .contact-grid{gap:14px}
+.contact-section .contact-item{
+  background:#20394b!important;
+  border:1px solid #365466!important;
+  box-shadow:none!important;
+  color:#f4f7f8!important;
+  transition:background-color .2s ease,border-color .2s ease,transform .2s ease;
+}
+.contact-section .contact-item:hover{
+  background:#294657!important;
+  border-color:#02d2e3!important;
+  box-shadow:none!important;
+  transform:translateY(-2px);
+}
+.contact-section .contact-item small{
+  display:block;
+  margin-bottom:6px;
+  color:#b9cbd4!important;
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  line-height:1.4;
+}
+.contact-section .contact-item strong{
+  color:#fff!important;
+  font-size:14px;
+  font-weight:600;
+  line-height:1.55;
+}
+.contact-section .contact-icon{
+  color:#02d2e3!important;
+  background:#172b3a!important;
+  border:1px solid #365466;
+  box-shadow:none!important;
+}
+.contact-section .contact-arrow{color:#02d2e3!important}
+.contact-section .role-strip{
+  color:#c5d4dc!important;
+}
+.contact-section .role-strip span{
+  background:#20394b!important;
+  border:1px solid #365466!important;
+  color:#dce7ec!important;
+  box-shadow:none!important;
+}
+@media(max-width:680px){
+  .contact-section .contact-item{padding:18px}
+  .contact-section .contact-item strong{font-size:13px}
+}
