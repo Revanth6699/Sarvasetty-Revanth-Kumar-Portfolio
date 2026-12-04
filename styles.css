@@ -869,3 +869,8 @@ h1, h2, h3 { font-weight: revert !important; }
  .timeline-item{grid-template-columns:44px 14px minmax(0,1fr);gap:8px;padding:18px}
  .committee-card{grid-template-columns:minmax(0,1fr)}
 }
+
+
+/* Navigation accent: restore the original cyan-blue used across the site. */
+.nav-links a.active,.nav-links a:hover{color:var(--cyan-dark)!important}
+.nav-links a.active::after,.nav-links a:hover::after{background:var(--cyan-dark)!important}
