@@ -1045,3 +1045,12 @@ h1, h2, h3 { font-weight: revert !important; }
   border-color:#486273!important;
   color:#e5edf1!important;
 }
+
+
+/* Let's talk controls: preserve the black hover animation and switch text/icons to white only on hover. */
+.nav-contact{color:#000!important}
+.nav-contact:hover,.nav-contact:focus-visible{background:#000!important;color:#fff!important}
+.nav-contact:hover span,.nav-contact:focus-visible span,.nav-contact:hover svg,.nav-contact:focus-visible svg{color:#fff!important}
+.contact-cta{color:#000!important}
+.contact-cta:hover,.contact-cta:focus-visible{background:#000!important;color:#fff!important}
+.contact-cta:hover span,.contact-cta:focus-visible span,.contact-cta:hover svg,.contact-cta:focus-visible svg{color:#fff!important}
