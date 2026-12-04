@@ -1005,3 +1005,43 @@ h1, h2, h3 { font-weight: revert !important; }
   .contact-section .contact-item{padding:18px}
   .contact-section .contact-item strong{font-size:13px}
 }
+
+
+/* Contact page contrast correction: distinguish the cards from the panel and restore heading clarity. */
+.contact-section>.shell{
+  background:#172b3a!important;
+}
+.contact-section .contact-head h1,
+.contact-section .contact-head h2{
+  color:#f4f7f8!important;
+}
+.contact-section .contact-head h1 em,
+.contact-section .contact-head h2 em{
+  color:#02d2e3!important;
+}
+.contact-section .contact-item{
+  background:#304b5d!important;
+  border-color:#486273!important;
+  color:#f4f7f8!important;
+  box-shadow:none!important;
+}
+.contact-section .contact-item:hover{
+  background:#38566a!important;
+  border-color:#02d2e3!important;
+  box-shadow:none!important;
+}
+.contact-section .contact-item small{
+  color:#d2e0e6!important;
+}
+.contact-section .contact-item strong{
+  color:#ffffff!important;
+}
+.contact-section .contact-icon{
+  background:#20394b!important;
+  color:#02d2e3!important;
+}
+.contact-section .role-strip span{
+  background:#263f50!important;
+  border-color:#486273!important;
+  color:#e5edf1!important;
+}
