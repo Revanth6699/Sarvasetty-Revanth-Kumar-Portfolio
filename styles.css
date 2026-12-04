@@ -667,3 +667,76 @@ h1, h2, h3 { font-weight: revert !important; }
   color: var(--cyan-dark);
   font-style: normal;
 }
+
+
+/* Portfolio refinement preview — layout, card depth and responsive containment */
+:root{--card-radius:18px}
+.shell{width:min(1180px,calc(100% - 64px));margin-inline:auto}
+.site-header .wordmark{gap:0}
+.site-header .wordmark>span,.site-header .wordmark>b{margin:0;letter-spacing:-.08em}
+.site-header .wordmark small{letter-spacing:.12em}
+.nav-links a.active,.nav-contact.active{color:var(--accent,#d66b42)}
+.hero-index{display:none!important}
+.process-step{position:relative;padding:22px 26px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:rgba(255,255,255,.045);box-shadow:0 12px 28px rgba(0,0,0,.18);transition:transform .25s ease,box-shadow .25s ease}
+.process-step:hover{transform:translateY(-4px);box-shadow:0 18px 34px rgba(0,0,0,.24)}
+.process-step>svg{display:none}
+.project-grid{grid-template-columns:minmax(0,1fr);gap:22px;max-width:100%;width:100%}
+.project-card{min-width:0;max-width:100%;width:100%;display:grid;grid-template-columns:minmax(260px,.86fr) minmax(0,1.14fr);overflow:hidden;border:1px solid rgba(22,42,58,.13);border-radius:18px;background:#172b3a;color:#f4f7f8;box-shadow:0 14px 34px rgba(9,24,36,.22),0 2px 6px rgba(9,24,36,.12);transform:perspective(1100px) rotateX(0) rotateY(0);transition:transform .28s ease,box-shadow .28s ease}
+.project-card:hover{transform:perspective(1100px) rotateX(1deg) rotateY(-1deg) translateY(-5px);box-shadow:0 22px 42px rgba(9,24,36,.28)}
+.project-image{height:100%;min-height:290px;max-height:380px;overflow:hidden;border-radius:0;background:#20394b}
+.project-image img{width:100%;height:100%;min-height:290px;object-fit:cover;object-position:center;display:block;image-rendering:auto;transition:transform .5s ease}
+.project-card:hover .project-image img{transform:scale(1.045)}
+.project-content{min-width:0;padding:clamp(24px,3vw,40px);color:#f4f7f8}
+.project-content h3{color:#fff}
+.project-content p{color:rgba(244,247,248,.78)}
+.project-kicker,.tag-row{color:#b9c9d2}
+.project-card .tag-row span{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.14);color:#e4edf1}
+.project-link{color:#fff}
+.skill-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.skill-group{min-width:0;padding:26px;border:1px solid rgba(25,45,60,.12);border-radius:18px;background:linear-gradient(145deg,#fff 0%,#edf3f6 100%);box-shadow:0 14px 32px rgba(20,43,58,.12),inset 0 1px rgba(255,255,255,.9);transition:transform .25s ease,box-shadow .25s ease}
+.skill-group:hover{transform:translateY(-5px);box-shadow:0 20px 38px rgba(20,43,58,.17)}
+.skill-pill{border-radius:10px}
+.skill-pill svg{width:20px;height:20px;flex:0 0 20px}
+.leadership-layout{display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);gap:26px;align-items:start;max-width:100%}
+.leadership-photo{position:relative;width:100%;max-width:100%;min-width:0;margin:0;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:18px;background:#1a2e3d;box-shadow:0 18px 38px rgba(0,0,0,.2)}
+.leadership-photo img{display:block;width:100%;height:100%;min-height:420px;max-height:600px;object-fit:cover;object-position:center}
+.timeline{min-width:0;max-width:100%}
+.timeline-item,.committee-card{min-width:0;max-width:100%;border:1px solid rgba(255,255,255,.13);border-radius:18px;background:rgba(255,255,255,.055);box-shadow:0 14px 30px rgba(0,0,0,.18);padding:24px;margin-bottom:16px}
+.committee-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px;align-items:center;margin-top:26px}
+.committee-copy{min-width:0}
+.committee-year{padding:18px;border-radius:14px;background:rgba(255,255,255,.1);text-align:center}
+.education-card{display:grid;grid-template-columns:64px minmax(0,1fr) auto;gap:20px;align-items:center;padding:28px;border:1px solid rgba(255,255,255,.15);border-radius:18px;background:rgba(255,255,255,.07);box-shadow:0 16px 34px rgba(0,0,0,.2)}
+.education-icon{width:58px;height:58px;display:grid;place-items:center;border-radius:15px;background:#e6f0f5;color:#17384c}
+.education-icon svg{width:30px;height:30px;display:block;stroke:currentColor}
+.education-main h2{font-size:clamp(2rem,4vw,3.6rem);line-height:1.04}
+.interests{min-width:0}
+.interest-row{padding:18px 20px;border:1px solid rgba(255,255,255,.13);border-radius:16px;background:rgba(255,255,255,.055);box-shadow:0 12px 26px rgba(0,0,0,.16);margin-bottom:12px}
+.resume-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.resume-card{min-width:0;overflow:hidden;border:1px solid rgba(22,42,58,.13);border-radius:18px;background:#fff;box-shadow:0 16px 36px rgba(20,43,58,.14);transition:transform .25s ease,box-shadow .25s ease}
+.resume-card:hover{transform:translateY(-5px);box-shadow:0 22px 42px rgba(20,43,58,.2)}
+.resume-art{border-radius:0}
+.resume-content{padding:28px}
+.page-intro h1{font-size:clamp(2.6rem,5.4vw,5rem);line-height:1.02;max-width:900px}
+.resume-section~.page-intro h1,.page-main:has(.resume-section) .page-intro h1{font-size:clamp(2.2rem,4vw,3.5rem);line-height:1.04}
+.contact-section>.shell{max-width:1080px;width:min(1080px,calc(100% - 64px));padding:clamp(26px,4vw,52px);border:1px solid rgba(255,255,255,.13);border-radius:20px;background:rgba(255,255,255,.055);box-shadow:0 20px 46px rgba(0,0,0,.22)}
+.contact-grid{gap:14px}
+.contact-item{min-width:0;border:1px solid rgba(255,255,255,.14);border-radius:15px;background:rgba(255,255,255,.06);box-shadow:0 12px 24px rgba(0,0,0,.15);padding:20px}
+.contact-item strong{overflow-wrap:anywhere}
+@media(max-width:900px){
+ .shell{width:min(100% - 40px,720px)}
+ .project-card{grid-template-columns:minmax(0,1fr)}
+ .project-image,.project-image img{min-height:240px;max-height:300px}
+ .leadership-layout{grid-template-columns:minmax(0,1fr)}
+ .leadership-photo img{min-height:300px;max-height:440px}
+}
+@media(max-width:680px){
+ .shell{width:calc(100% - 32px)}
+ .skill-groups,.resume-grid{grid-template-columns:minmax(0,1fr)}
+ .committee-card{grid-template-columns:minmax(0,1fr)}
+ .education-card{grid-template-columns:52px minmax(0,1fr)}
+ .education-card .cgpa{grid-column:2}
+ .contact-section>.shell{width:calc(100% - 32px);padding:22px;border-radius:16px}
+ .project-content{padding:22px}
+ .project-image,.project-image img{min-height:210px}
+}
+@media(prefers-reduced-motion:reduce){.project-card,.skill-group,.resume-card,.process-step{transition:none}}
