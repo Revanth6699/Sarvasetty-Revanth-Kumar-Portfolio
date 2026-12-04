@@ -874,3 +874,40 @@ h1, h2, h3 { font-weight: revert !important; }
 /* Navigation accent: restore the original cyan-blue used across the site. */
 .nav-links a.active,.nav-links a:hover{color:var(--cyan-dark)!important}
 .nav-links a.active::after,.nav-links a:hover::after{background:var(--cyan-dark)!important}
+
+
+/* Explicit final color + section-divider cleanup. */
+.site-header .nav .nav-links a.active,
+.site-header .nav .nav-links a[aria-current="page"],
+.site-header .nav .nav-links a:hover{
+  color:#00aebe!important;
+}
+.site-header .nav .nav-links a.active::after,
+.site-header .nav .nav-links a[aria-current="page"]::after,
+.site-header .nav .nav-links a:hover::after{
+  display:block!important;
+  width:100%!important;
+  height:2px!important;
+  background-color:#00aebe!important;
+  opacity:1!important;
+}
+@media(max-width:800px){
+ .site-header .nav .nav-links a.active::after,
+ .site-header .nav .nav-links a[aria-current="page"]::after{display:block!important}
+}
+/* Remove decorative horizontal rules that divide page sections.
+   Keep borders around actual cards and controls. */
+.page-intro{border-bottom:0!important}
+.hero-bottomline,.hero-foot,.focus-inner,.process-list,.process-step,
+.timeline,.timeline-item,.interest-row,.more-projects{
+  border-top:0!important;
+  border-bottom:0!important;
+}
+.skill-groups,.contact-grid{
+  border:0!important;
+}
+.skill-group,.contact-item{
+  border:0!important;
+}
+.site-footer{border-top:0!important}
+.contact-section::before{display:none!important}
