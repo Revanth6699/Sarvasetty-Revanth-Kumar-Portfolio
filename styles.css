@@ -787,3 +787,85 @@ h1, h2, h3 { font-weight: revert !important; }
  .contact-grid{grid-template-columns:minmax(0,1fr)}
  .skill-group{padding:22px}
 }
+
+
+/* Final QA fixes from preview review — preserve the existing palette. */
+/* Working-approach cards had a three-column grid but only one child;
+   the first implicit column squeezed the copy into a narrow strip. */
+.process-list{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;min-width:0;width:100%}
+.process-step{display:block!important;width:100%;min-width:0;min-height:0;padding:26px 30px!important;grid-template-columns:minmax(0,1fr)!important}
+.process-step>div{display:block;width:100%;min-width:0;max-width:none}
+.process-step h3{max-width:none;width:100%;margin:0 0 10px;font-size:clamp(20px,2vw,25px);line-height:1.2}
+.process-step p{display:block;width:100%;max-width:68ch;font-size:14px;line-height:1.65;overflow-wrap:normal;word-break:normal}
+/* Project cards: one well-spaced card per row, no squeezed four-column layout. */
+.page-main .project-grid,.project-grid{display:grid;grid-template-columns:minmax(0,1fr)!important;gap:22px;width:100%;max-width:100%}
+.page-main .project-card,.project-card{display:grid;grid-template-columns:minmax(260px,.85fr) minmax(0,1.15fr);width:100%;min-width:0;max-width:none}
+.project-image{width:100%;height:100%;min-height:280px;max-height:420px}
+.project-image img{width:100%;height:100%;min-height:280px;object-fit:cover}
+.project-content{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:0;width:100%;min-width:0;padding:clamp(24px,3vw,38px)}
+.project-content .project-kicker,.project-content h3,.project-content p,.project-content .tag-row,.project-content .project-link{width:auto;max-width:100%}
+.project-content h3{font-size:clamp(20px,2vw,27px);line-height:1.2;margin:16px 0 12px}
+.project-content p{font-size:14px;line-height:1.7;margin:0 0 20px}
+.project-content .tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.project-content .project-link{margin-top:22px}
+.skill-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border:0}
+.skill-group{display:flex;flex-direction:column;min-width:0;padding:28px;border:1px solid #dce4e7;border-radius:18px;background:#fff!important;box-shadow:0 12px 28px rgba(20,43,58,.10)}
+.skill-group-head{display:flex;align-items:center;gap:14px;min-width:0}
+.skill-group-head>div{min-width:0}
+.skill-pills{display:flex;flex-wrap:wrap;gap:9px;min-width:0}
+.skill-pill{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.leadership-layout{grid-template-columns:minmax(280px,.9fr) minmax(0,1.1fr);gap:28px;align-items:start}
+.leadership-photo{width:100%;min-width:0}
+.leadership-photo img{display:block;width:100%;height:clamp(340px,38vw,500px);object-fit:cover}
+.timeline{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;min-width:0}
+.timeline-item{display:grid;grid-template-columns:58px 18px minmax(0,1fr);gap:12px;align-items:start;width:100%;min-width:0;padding:22px;background:#fff;border:1px solid #dce4e7;border-radius:18px;box-shadow:0 12px 28px rgba(20,43,58,.10)}
+.timeline-copy{min-width:0}
+.timeline-copy h3,.timeline-copy p{max-width:100%;overflow-wrap:break-word}
+.committee-card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center;width:100%;min-width:0;padding:26px;background:#fff;border:1px solid #dce4e7;border-radius:18px}
+.education-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.education-card{display:grid;grid-template-columns:58px minmax(0,1fr) auto;gap:18px;align-items:center;width:100%;min-width:0;padding:28px}
+.education-card>div{min-width:0}
+.education-card h3,.education-card p{overflow-wrap:break-word}
+.interests{min-width:0}
+.interest-row{display:grid;grid-template-columns:34px minmax(0,1fr) 24px;gap:14px;align-items:center;width:100%;min-width:0;padding:20px}
+.interest-row>div{min-width:0}
+.resume-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.resume-card{display:grid;grid-template-columns:minmax(130px,.55fr) minmax(0,1fr);width:100%;min-width:0;overflow:hidden;border-radius:18px}
+.resume-content{display:flex;flex-direction:column;align-items:flex-start;gap:12px;min-width:0;padding:clamp(22px,2.5vw,32px)}
+.resume-content h3,.resume-content p{max-width:100%;overflow-wrap:break-word}
+.resume-actions{display:flex;flex-wrap:wrap;gap:10px;width:100%;margin-top:auto}
+.resume-actions .button{border-radius:12px}
+.contact-section>.shell{width:min(1080px,calc(100% - 64px));max-width:1080px;padding:clamp(26px,4vw,48px);border-radius:18px}
+.contact-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border:0}
+.contact-item{display:grid;grid-template-columns:36px minmax(0,1fr) 18px;gap:14px;align-items:center;min-width:0;padding:20px;border:1px solid #dce4e7;border-radius:15px;background:#fff}
+.contact-item>div{min-width:0}
+.contact-item strong{display:block;overflow-wrap:anywhere;line-height:1.5}
+/* The active navigation is black; retain the existing underline interaction,
+   but make both the active label and underline black rather than orange. */
+.nav-links a,.nav-links a:hover,.nav-links a.active,.nav-contact,.nav-contact.active{color:#111!important}
+.nav-links a::after,.nav-links a:hover::after,.nav-links a.active::after{background:#111!important}
+.nav-contact.active{border-color:#111!important}
+*,*::before,*::after{background-image:none!important}
+@media(max-width:1000px){
+ .project-card{grid-template-columns:minmax(0,1fr)}
+ .project-image,.project-image img{height:260px;min-height:260px;max-height:320px}
+ .leadership-layout,.education-layout{grid-template-columns:minmax(0,1fr)}
+ .leadership-photo{max-width:620px}
+ .resume-grid{grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:680px){
+ .process-step{padding:22px!important}
+ .process-step h3{font-size:21px}
+ .process-step p{font-size:13px}
+ .skill-groups{grid-template-columns:minmax(0,1fr)}
+ .education-card{grid-template-columns:48px minmax(0,1fr)}
+ .education-card .cgpa{grid-column:2}
+ .resume-card{grid-template-columns:minmax(0,1fr)}
+ .resume-art{min-height:190px}
+ .contact-section>.shell{width:calc(100% - 32px);padding:22px}
+ .contact-grid{grid-template-columns:minmax(0,1fr)}
+ .project-image,.project-image img{height:220px;min-height:220px}
+ .project-content{padding:22px}
+ .timeline-item{grid-template-columns:44px 14px minmax(0,1fr);gap:8px;padding:18px}
+ .committee-card{grid-template-columns:minmax(0,1fr)}
+}
