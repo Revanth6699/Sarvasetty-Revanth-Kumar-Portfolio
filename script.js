@@ -88,3 +88,157 @@ if (visual && portrait && !motionQuery.matches) {
   });
   visual.addEventListener('pointerleave', () => { portrait.style.transform = ''; });
 }
+
+
+// Project detail previews: cards open an accessible modal; outbound links remain independent.
+(() => {
+  const cards = document.querySelectorAll('[data-project-card]');
+  const modal = document.querySelector('#project-modal');
+  if (!cards.length || !modal) return;
+
+  const title = modal.querySelector('#project-modal-title');
+  const description = modal.querySelector('#project-modal-description');
+  const links = modal.querySelector('#project-modal-links');
+  const body = modal.querySelector('#project-modal-body');
+  const panel = modal.querySelector('.project-modal-panel');
+  const closeButton = modal.querySelector('.project-modal-close');
+  let previousFocus = null;
+
+  const projects = {
+    avf: {
+      title: 'Adaptive Volatility Forecasting, Tail-Risk & Portfolio Decision Engine',
+      description: 'A quantitative-finance research application for exploring market volatility, comparing forecasting models, measuring portfolio tail risk and generating reproducible research reports.',
+      about: 'AVF-TRPDE brings a complete research workflow into one dashboard. It is a research prototype: it does not execute live trades, provide investment advice or guarantee forecast accuracy.',
+      features: [
+        'Import and validate OHLCV market datasets, including multi-asset data.',
+        'Run EWMA, GJR-GARCH, XGBoost and regime-aware XGBoost volatility experiments.',
+        'Compare out-of-sample forecasts using MAE, RMSE and QLIKE.',
+        'Estimate Value at Risk (VaR) and Expected Shortfall (ES), with statistical VaR backtesting.',
+        'Evaluate portfolio strategies, apply hypothetical stress scenarios and generate research reports.'
+      ],
+      stack: ['React', 'TypeScript', 'Vite', 'Python', 'FastAPI', 'DuckDB', 'Supabase', 'XGBoost'],
+      run: 'git clone https://github.com/Revanth6699/AVF-TRPDE.git\ncd AVF-TRPDE\n\n# Backend (Python 3.11+)\npython -m venv .venv\n.venv\\Scripts\\Activate.ps1\npip install -r requirements.txt\nCopy-Item .env.example .env\nuvicorn backend.app.main:app --reload\n\n# In a second terminal: frontend\ncd frontend1\nnpm ci\nCopy-Item .env.example .env.local\n# Set VITE_API_BASE_URL=http://localhost:8000 in frontend1/.env.local\nnpm run dev',
+      links: [
+        {label:'Open live application',url:'https://avf-trpde.vercel.app/'},
+        {label:'API documentation',url:'https://avf-trpde-backend.onrender.com/docs'},
+        {label:'GitHub repository',url:'https://github.com/Revanth6699/AVF-TRPDE'}
+      ]
+    },
+    compatflow: {
+      title: 'CompatFlow — Product Catalog Validation',
+      description: 'A public demo that helps suppliers and catalog operators catch CSV data-quality problems before catalog data moves into downstream workflows.',
+      about: 'Upload a non-confidential supplier CSV and inspect validation results. The current public demo is intentionally stateless; it is not a production SaaS catalog platform.',
+      features: [
+        'Download a synthetic supplier catalog to understand the expected format.',
+        'Upload a CSV and check required columns and values.',
+        'Detect malformed rows and duplicate SKUs within the uploaded file.',
+        'Review validation totals, error details and a preview of valid rows.',
+        'Enforces a 5 MB upload limit and a 10,000 data-row limit; uploaded files are not saved.'
+      ],
+      stack: ['Next.js', 'FastAPI', 'Python', 'CSV validation', 'Docker Compose'],
+      run: 'git clone https://github.com/Revanth6699/compat-flow.git\ncd compat-flow\nCopy-Item .env.example .env\ndocker compose up --build\n\n# Website: http://localhost:3001\n# API health: http://localhost:8001/api/v1/health\n\n# Stop the services\ndocker compose down',
+      links: [
+        {label:'Open live demo',url:'https://compat-flow-web.vercel.app/'},
+        {label:'GitHub repository',url:'https://github.com/Revanth6699/compat-flow'}
+      ],
+      note: 'Demo safety: do not upload confidential supplier data, personal information, credentials or production catalog files. The demo does not persist uploads, run background import jobs, authenticate users or publish to a storefront.'
+    },
+    'trade-risk': {
+      title: 'Real-Time Trade Settlement Risk Monitoring',
+      description: 'An event-driven financial systems project that simulates trade processing, tracks settlement states and continuously surfaces operational and risk indicators.',
+      about: 'Trade events flow from a producer through Redpanda to a consumer and risk engine. The application persists trade records and exposes monitoring signals so operators can inspect processing and settlement activity.',
+      features: [
+        'Generate simulated trades and publish events through Redpanda.',
+        'Consume events, calculate settlement risk indicators and detect anomalies.',
+        'Persist trade and settlement information in PostgreSQL, with Redis used for caching.',
+        'Expose application metrics for Prometheus and operational dashboards in Grafana.',
+        'Support alerting integrations through Alertmanager.'
+      ],
+      stack: ['Python', 'FastAPI', 'SQLAlchemy', 'Redpanda', 'PostgreSQL', 'Redis', 'Prometheus', 'Grafana', 'Alertmanager', 'Docker'],
+      run: 'git clone https://github.com/Revanth6699/Real-Time-Trade-Settlement-Risk-Monitoring-System.git\ncd Real-Time-Trade-Settlement-Risk-Monitoring-System\n\n# Configure the required service credentials and URLs\n# in a local .env file (start from .env.example).\n\ndocker compose up --build\n\n# FastAPI: http://localhost:8000\n# Swagger API docs: http://localhost:8000/docs\n# Grafana: http://localhost:3000\n# Prometheus: http://localhost:9090\n# Alertmanager: http://localhost:9093',
+      links: [
+        {label:'Production API documentation',url:'https://real-time-trade-settlement-risk.onrender.com/docs'},
+        {label:'GitHub repository',url:'https://github.com/Revanth6699/Real-Time-Trade-Settlement-Risk-Monitoring-System'}
+      ],
+      note: 'The deployed production link currently exposes the API documentation. Local Grafana, Prometheus and Alertmanager interfaces are available when the Docker Compose stack is running.'
+    },
+    payments: {
+      title: 'Idempotent Payment Processing & Reconciliation Engine',
+      description: 'A payment-backend reference implementation designed around a core financial invariant: one logical payment intent should result in at most one financial execution.',
+      about: 'The system models payment requests, transaction states and processor outcomes. It is designed to handle retries safely, reconcile uncertain processor responses before retrying execution, and preserve transaction records.',
+      features: [
+        'Use merchant-scoped idempotency keys and request fingerprints to recognize safe retries and reject conflicting reuse.',
+        'Model payment states including processing, success, failed and unknown outcomes.',
+        'Reconcile unknown processor outcomes before attempting another execution.',
+        'Record successful transactions in a transaction ledger with database-backed integrity.',
+        'Keep anomaly and risk analysis separate from the payment execution correctness path.'
+      ],
+      stack: ['React', 'Python', 'FastAPI', 'PostgreSQL', 'SQLAlchemy', 'Alembic', 'Redpanda', 'MLflow', 'scikit-learn', 'Docker'],
+      run: 'git clone https://github.com/Revanth6699/idempotent-payment-engine.git\ncd idempotent-payment-engine\n\n# Create and activate a Python environment\npython -m venv .venv\n.venv\\Scripts\\activate\npip install -r requirements.txt\n\n# Configure local environment values (for example DATABASE_URL\n# and SECRET_KEY) using the project environment instructions.\n\n# Apply database migrations after PostgreSQL is configured\nalembic upgrade head\n\n# Start the API from the repository root\nuvicorn backend.app.main:app --reload\n\n# In another terminal, start the React frontend\ncd frontend\nnpm install\nnpm run dev\n\n# Use Docker Compose for local PostgreSQL, Redpanda and MLflow\n# services when required by your environment.',
+      links: [
+        {label:'GitHub repository',url:'https://github.com/Revanth6699/idempotent-payment-engine'}
+      ],
+      note: 'This project is under active development and does not have a public production deployment yet. Follow the repository README for the current environment variables and service prerequisites.'
+    }
+  };
+
+  const escapeHtml = (value) => String(value).replace(/[&<>"]/g, (char) => ({
+    '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;'
+  })[char]);
+
+  function renderProject(project) {
+    title.textContent = project.title;
+    description.textContent = project.description;
+    links.innerHTML = project.links.map((link) =>
+      '<a class="project-modal-link" href="' + escapeHtml(link.url) + '" target="_blank" rel="noopener noreferrer">' +
+      escapeHtml(link.label) + ' <span aria-hidden="true">↗</span></a>'
+    ).join('');
+    body.innerHTML =
+      '<section class="project-modal-section"><h3>What is this project?</h3><p>' + escapeHtml(project.about) + '</p></section>' +
+      '<section class="project-modal-section"><h3>What it does</h3><ul>' + project.features.map((item) => '<li>' + escapeHtml(item) + '</li>').join('') + '</ul></section>' +
+      '<section class="project-modal-section"><h3>Technology</h3><div class="project-modal-tags">' + project.stack.map((item) => '<span>' + escapeHtml(item) + '</span>').join('') + '</div></section>' +
+      '<section class="project-modal-section"><h3>How to run locally</h3><p>Clone the repository, configure the required local services and environment variables, then run the commands below.</p><pre><code>' + escapeHtml(project.run) + '</code></pre></section>' +
+      (project.note ? '<p class="project-modal-note">' + escapeHtml(project.note) + '</p>' : '');
+  }
+
+  function openProject(card) {
+    const project = projects[card.dataset.projectCard];
+    if (!project) return;
+    previousFocus = document.activeElement;
+    renderProject(project);
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('project-modal-open');
+    closeButton.focus();
+  }
+
+  function closeProject() {
+    if (!modal.classList.contains('is-open')) return;
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('project-modal-open');
+    if (previousFocus && typeof previousFocus.focus === 'function') previousFocus.focus();
+  }
+
+  cards.forEach((card) => {
+    card.addEventListener('click', (event) => {
+      const trigger = event.target.closest('.project-open-trigger');
+      const outboundLink = event.target.closest('a, button');
+      if (outboundLink && !trigger) return;
+      if (trigger) event.preventDefault();
+      openProject(card);
+    });
+    card.addEventListener('keydown', (event) => {
+      if (event.target !== card || (event.key !== 'Enter' && event.key !== ' ')) return;
+      event.preventDefault();
+      openProject(card);
+    });
+  });
+
+  modal.querySelectorAll('[data-project-close]').forEach((element) => {
+    element.addEventListener('click', closeProject);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal.classList.contains('is-open')) closeProject();
+  });
+})();
