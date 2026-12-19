@@ -1105,3 +1105,39 @@ h1, h2, h3 { font-weight: revert !important; }
 @media(max-width:760px){
   .page-main .project-grid,.project-grid{grid-template-columns:minmax(0,1fr)!important}
 }
+
+
+/* Accessible project detail modal */
+.project-card[data-project-card]{cursor:pointer}
+.project-card[data-project-card]:focus-visible{outline:2px solid var(--cyan);outline-offset:4px}
+.project-modal{position:fixed;inset:0;z-index:1000;display:none;align-items:center;justify-content:center;padding:24px}
+.project-modal.is-open{display:flex}
+.project-modal-backdrop{position:absolute;inset:0;background:rgba(4,8,12,.82);backdrop-filter:blur(4px)}
+.project-modal-panel{position:relative;z-index:1;width:min(880px,100%);max-height:min(88vh,900px);overflow-y:auto;overscroll-behavior:contain;background:#f7fafb;color:#17212a;border:1px solid #cbd5dc;box-shadow:0 24px 90px rgba(0,0,0,.45);padding:clamp(24px,4vw,46px)}
+.project-modal-close{position:sticky;float:right;top:0;margin:-8px -8px 8px 16px;width:42px;height:42px;border:1px solid #cbd5dc;background:#fff;color:#17212a;font:400 30px/1 Arial,sans-serif;cursor:pointer}
+.project-modal-close:hover{background:#e8f1f3;border-color:#087f8c}
+.project-modal-eyebrow{margin:0 0 14px;color:#087f8c;font-size:10px;font-weight:700;letter-spacing:.15em}
+.project-modal-panel h2{clear:none;max-width:760px;margin:0 48px 14px 0;font:600 clamp(28px,4vw,46px)/1.05 var(--display);text-transform:uppercase;letter-spacing:-.02em;color:#14212b}
+.project-modal-description{max-width:740px;margin:0;color:#44535e;font-size:14px;line-height:1.75}
+.project-modal-links{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 28px;padding-bottom:24px;border-bottom:1px solid #d5dfe4}
+.project-modal-link{display:inline-flex;align-items:center;gap:8px;padding:11px 14px;background:#087f8c;color:#fff;font-size:11px;font-weight:700;text-decoration:none}
+.project-modal-link:hover{background:#075e68}
+.project-modal-body{display:grid;grid-template-columns:1fr 1fr;gap:24px 32px}
+.project-modal-section{min-width:0}
+.project-modal-section h3{margin:0 0 12px;color:#087f8c;font:600 17px/1.2 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.project-modal-section p{margin:0;color:#46545d;font-size:12px;line-height:1.8}
+.project-modal-section ul{margin:0;padding-left:18px;color:#46545d;font-size:12px;line-height:1.8}
+.project-modal-section li+li{margin-top:6px}
+.project-modal-tags{display:flex;flex-wrap:wrap;gap:7px}
+.project-modal-tags span{padding:6px 9px;border:1px solid #c8d4da;background:#fff;color:#27343c;font-size:10px;font-weight:600}
+.project-modal-section pre{max-height:320px;overflow:auto;margin:0;padding:16px;background:#111a21;color:#e7f1f4;border:1px solid #27343c;font:11px/1.7 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.project-modal-note{grid-column:1/-1;margin:0;padding:13px 15px;border-left:3px solid #087f8c;background:#eaf1f3;color:#43515a;font-size:11px;line-height:1.75}
+body.project-modal-open{overflow:hidden}
+@media(max-width:650px){
+  .project-modal{padding:10px;align-items:flex-end}
+  .project-modal-panel{max-height:94vh;padding:22px 18px}
+  .project-modal-body{grid-template-columns:1fr;gap:22px}
+  .project-modal-panel h2{font-size:29px}
+  .project-modal-links{gap:8px}
+  .project-modal-link{flex:1 1 auto;justify-content:center}
+}
