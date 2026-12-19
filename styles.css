@@ -1054,3 +1054,54 @@ h1, h2, h3 { font-weight: revert !important; }
 .contact-cta{color:#000!important}
 .contact-cta:hover,.contact-cta:focus-visible{background:#000!important;color:#fff!important}
 .contact-cta:hover span,.contact-cta:focus-visible span,.contact-cta:hover svg,.contact-cta:focus-visible svg{color:#fff!important}
+
+
+/* Projects page: two cards per row on desktop, stacked on small screens. */
+.page-main .project-grid,.project-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:24px!important;
+  align-items:stretch;
+}
+.page-main .project-card,.project-card{
+  display:flex!important;
+  flex-direction:column!important;
+  min-width:0;
+  width:100%;
+  max-width:none;
+}
+.project-card .project-image{
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:0;
+  max-height:none;
+  aspect-ratio:16/9;
+  overflow:hidden;
+}
+.project-card .project-image img{
+  display:block;
+  width:100%;
+  height:100%;
+  min-height:0;
+  max-height:none;
+  object-fit:cover;
+}
+.project-card .project-content{
+  display:flex;
+  flex:1;
+  flex-direction:column;
+  align-items:flex-start;
+  min-width:0;
+}
+.project-actions{
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:10px 18px;
+  margin-top:22px;
+}
+.project-actions .project-link{margin-top:0!important}
+@media(max-width:760px){
+  .page-main .project-grid,.project-grid{grid-template-columns:minmax(0,1fr)!important}
+}
